@@ -1,0 +1,595 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=29mm]{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{enumitem}
+\setlist[enumerate]{itemsep=3pt,topsep=5pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ee}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\IGN}{\operatorname{IGN}}
+\newcommand{\BAD}{\operatorname{BAD}}
+\newcommand{\PPP}{\operatorname{PPP}}
+\newcommand{\BR}{\mathfrak R}
+\newcommand{\BB}{\mathfrak B}
+\newcommand{\BC}{\mathfrak C}
+\newcommand{\BD}{\mathfrak D}
+\newcommand{\Ecal}{\mathcal E}
+\newcommand{\Gcal}{\mathcal G}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\Hcal}{\mathcal H}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\Ucal}{\mathcal U}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norminf}[1]{\lVert#1\rVert_\infty}
+\newcommand{\normone}[1]{\lVert#1\rVert_1}
+\newcommand{\eqdist}{\mathrel{\stackrel{\mathrm d}{=}}}
+\title{Survival of the Brownian SIR epidemic at small removal rates}
+\author{}
+\date{Research draft R2, 24 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study an epidemic in a unit-intensity Poisson population in $\R^d$, started by a single infected particle at the origin. All particles move as independent standard Brownian motions from time zero. Infection occurs at distance at most one, and infected particles are permanently removed at rate $\alpha$. For each fixed $d\ge2$ and every sufficiently small $\alpha>0$, we prove that the probability of infecting infinitely many distinct particles is at least $1/2$. This gives an affirmative answer to the small-removal question posed by Grimmett for the diffusion model. The proof constructs independent Poisson processes of marked trajectories and uses the past of each trajectory to certify that its particle had no earlier infection when its block was activated.
+\end{abstract}
+
+\section{Model and main result}
+
+Let $\Pi$ be a homogeneous Poisson point process of intensity one on $\R^d$. Place a susceptible particle at each point of $\Pi$ and add one infected particle at the origin. Starting at time zero, each particle follows a standard Brownian motion with generator $\tfrac12\Delta$ from its initial position. The driving Brownian motions are independent across particles and independent of $\Pi$. A susceptible particle is infected immediately when its Euclidean distance from an infected particle is at most one. This rule also applies at time zero and to further contacts at the same instant. At infection, a particle becomes infectious for an $\operatorname{Exp}(\alpha)$ duration, after which it is permanently removed. The durations are independent across particles and independent of the initial population and motions.
+
+Write $N_{\mathrm{inf}}$ for the total number of distinct particle labels ever infected, including the initial particle. Define $\mathsf{Surv}=\{N_{\mathrm{inf}}=\infty\}$ and let $\Pp_{d,\alpha}$ denote the joint law of the model.
+
+\begin{theorem}[Small-removal survival]\label{thm:main}
+For every integer $d\ge2$ there exists $\alpha_0(d)>0$ such that
+\[
+  \Pp_{d,\alpha}\bigl(N_{\mathrm{inf}}=\infty\bigr)\ \ge\ \tfrac12
+  \qquad\text{for every }0<\alpha<\alpha_0(d).
+\]
+\end{theorem}
+
+Grimmett asked whether the diffusion model survives for all sufficiently small positive removal rates in dimensions $d\ge2$ \cite[Question~6.1(ii)]{GrimmettQ}. Theorem~\ref{thm:main} answers this question with a probability bound that holds throughout that interval. The threshold may depend on $d$. Hartarsky and Lichev \cite{HL} proved almost sure extinction at every positive removal rate in dimension one.
+
+Grimmett and Li \cite{GL} proved small-removal survival for delayed diffusion, in which susceptible particles stay at their initial positions until infected. They also observed that in the supercritical initial contact graph, the seed has positive probability of infecting an infinite component at time zero \cite[Eq.~(1.3)]{GL}. Theorem~\ref{thm:main} requires no assumption about percolation of the initial graph. Dauvergne and Sly \cite{DSSIR} proved small-removal survival for Poisson populations of lattice random walks. Gracar \cite{Gracar} proved survival results for a Brownian SIS process, in which recovery restores susceptibility. To our knowledge, the published and publicly posted results available as of 24 November 2026 do not establish Theorem~\ref{thm:main} for the Brownian diffusion model with permanent removal.
+
+The difficulty is to find susceptible particles near the advancing infection after its history has already ruled out some trajectories. We adapt the Poisson trajectory construction of Dauvergne and Sly \cite[Sect.~5]{DSSI} to continuous paths and distance-one contact. We explore a radius-one neighbourhood of each active block and process simultaneous infections in causal order. A condition on a trajectory's past then guarantees that its particle was susceptible just before the block activated. Uniform Brownian estimates turn these particles into local transmission witnesses. Their failure events have finite dependence range, so the encapsulation theorem of Dauvergne and Sly \cite{DSSIR} gives the passage to infinitely many infected labels.
+
+The argument uses two histories. At an ignition time, the physical history contains only motions and recovery marks up to that time, so the strong Markov property applies. When constructing the Poisson sources, we reveal full trajectories of registered particles and use the conditional law of the unexplored Poisson process. We first fix the dimension and the block parameters and then choose $\alpha_0(d)$, obtaining the bound at each $\alpha$ in the stated interval without assuming monotonicity in $\alpha$. Throughout, $c,C$ denote positive constants whose values may change. After the geometric parameter $a$ is fixed, these constants may depend on $d$ and $a$ and are uniform in the block location and activation time.
+
+\section{The external percolation input}\label{sec:sspinput}
+
+We use the following consequence of the Sidoravicius--Stauffer encapsulation theory of Dauvergne--Sly. For each fixed $d\ge2$, there are constants $\kappa_d<\infty$, $p_d>0$, and $C_d<\infty$ such that whenever $S$ is stochastically dominated by independent Bernoulli sites of parameter $p\le p_d$, there is an event $\mathcal E_d(S)$ depending only on $S$, with probability at least $1-C_dp$, on which both of the following hold:
+\begin{enumerate}[label=(\roman*)]
+\item there is a set $\mathfrak C_d(S)$ with only finite connected components;
+\item every finite-speed SSP on the nearest-neighbour graph of $\Z^d$, with seed set $S$ and clock parameter $\kappa_d$, has its blue set contained in $\mathfrak C_d(S)$.
+\end{enumerate}
+The constants and multiscale separation parameters may depend on $d$. This is the general-dimensional form of the encapsulation theorem and its sparse-seed estimates in Dauvergne--Sly; their paper explicitly states that all arguments for $d\ge2$ are identical across dimensions, and fixes $d=2$ only to simplify notation and exposition. We use only this consequence, not any lattice epidemic theorem.
+
+We also use Liggett--Schonmann--Stacey domination \cite{LSS}: for any fixed dependence range $k$, a $k$-dependent indicator field on $\Z^d$ whose one-site probabilities are at most $\varepsilon$ is stochastically dominated by independent Bernoulli sites of parameter $f_k(\varepsilon)$, where $f_k(\varepsilon)\to0$ as $\varepsilon\downarrow0$. Choose once and for all a tolerance $\varepsilon_*>0$ so small that a field with the fixed dependence range induced above and marginal at most $\varepsilon_*$ is dominated by independent Bernoulli sites of parameter $p\le p_d$ for which the preceding SSP input gives
+\begin{equation}\label{eq:E-half}
+ \mathbb P(\mathcal E_d(S))\ge\tfrac12.
+\end{equation}
+
+\section{Colouring, halos, and ignition splicing}\label{sec:colouring}
+
+Fix $0<a<1/20$ and $L\ge16$. Their further restrictions will be stated in Section~\ref{sec:parameters}. Let
+\[
+ B_z=Lz+[-L/2,L/2)^d,\quad Q_z=\overline{B_z},\quad
+ K_z=Lz+[-L/4,L/4]^d,\qquad z\in\Z^d.
+\]
+Use the half-open cells for unique labels, but use the closed cells $Q_z$ for contact and activation. Define the radius-one halo and the multicolouring neighbourhood by
+\[
+ H_z=\{y:\dist_2(y,Q_z)\le1\},\qquad
+ \Ucal(x)=\{z:\dist_\infty(x,Q_z)\le aL\},\qquad
+ U_x=\bigcup_{z\in\Ucal(x)}Q_z.
+\]
+The set $U_x$ is a rectangular box made of at most $2^d$ cells, and
+\begin{equation}\label{eq:Ux-clearance}
+ \dist_\infty(x,U_x^c)\ge aL.
+\end{equation}
+Put $\xi=aL^2$.
+
+Initially colour $Q_0$ and declare it ignited. There are two subsequent activation mechanisms.
+\begin{enumerate}[label=(\roman*)]
+\item A coloured cell forces each of its $2d$ nearest neighbours to be coloured after a delay $\xi$, unless that neighbour has already been coloured.
+\item Whenever an infected particle first touches the closed cell of an uncoloured block, including when it is newly infected there, choose one such block as the primary block. At its position $x$, colour all previously uncoloured blocks of $\Ucal(x)$ and declare them ignited.
+\end{enumerate}
+Only blocks newly coloured by the second rule are declared ignited, together with the root. Denote this set by $\IGN$ and write $\tau_z$ for the physical activation time of block $z$. Slow forcing gives
+\begin{equation}\label{eq:lipschitz}
+ \tau_z\le\xi\normone z,
+ \qquad |\tau_z-\tau_w|\le\xi\normone{z-w}.
+\end{equation}
+The second bound follows by propagating the first activation along any shortest block path. Closed-cell hitting times are attained stopping times; no first-entry assertion for an open cell is needed.
+
+\subsection{Causal processing at one physical time}
+
+A particle is \emph{registered} at its first contact with the halo of an active block. Newly activated halos are queried for all particles not previously registered. If several new halos are queried in the same step, a fixed deterministic priority gives each new particle one owner. An owner assigned in an earlier causal step is never changed by later activations at the same physical time.
+
+Instantaneous contacts are processed in causal microsteps. Before a newly infected particle lying in an uncoloured base cell is permitted to transmit further, activate its block and $U_x$, and register the corresponding new halo particles. An already infected particle touching a new closed cell is treated in the same order. Consequently, immediately before every transmission, its source belongs to a coloured base cell and its target is registered in that cell's radius-one halo. Earlier registrations, pending forced activations, and ties within each group are resolved by fixed priorities compatible with this rule.
+
+For a finite contact closure, this order does not change the set of particles infected at that physical time: it merely computes the transitive closure of all distance-one contacts among particles not already removed. Recovery marks at a prescribed simultaneous transmission time can be assigned a fixed convention; the independent continuous clocks make relevant recovery ties null. We stop at every finite-time accumulation of chronological causal stages, including an infinite contact closure at one time and strictly increasing event times converging to a finite time. Section~\ref{sec:pasting} proves that every such accumulation already entails infinitely many infected labels and belongs to $\mathsf{Surv}$.
+
+The distinction between causal order and a priority over the final simultaneous set is necessary. A particle found in an old halo retains that owner even if it immediately causes activation of a new block. Assigning it retrospectively to the new block could make that block's source pool determine its own activation.
+
+\subsection{Fresh ignition pairs and preservation of the model}
+
+Give every block an independent pair $(W_z,J_z)$, consisting of a standard $d$-dimensional Brownian motion from zero and a rate-$\alpha$ Poisson process of recovery marks on $[0,\infty)$. These pairs are independent of the initial particle system. Every primary block is selected using only the current physical history and fixed priorities, without inspecting any unused pair. At a primary ignition of block $z$ at position $x$ and time $\tau_z$, replace the ignition particle's future by
+\[
+ x+W_z(t-\tau_z),\qquad \tau_z+J_z.
+\]
+Only one pair is used for a simultaneous multicolouring group; the other new blocks' pairs remain unused. The root uses $(W_0,J_0)$ from time zero. These replacements preserve labels and do not create new particles.
+
+The replacement time is a stopping time in the physical filtration, and its pair has not been used previously. The joint strong Markov property for independent Brownian motions and Poisson clocks therefore preserves the epidemic law at each finite sequence of replacements. In particular the first recovery mark after infection has the required exponential law.
+
+There is no finite-time accumulation of replacements for a fixed label. After a replacement at $x$, all of $U_x$ is coloured. Before that same particle can cause another primary ignition it must reach a previously uncoloured cell, and hence move by at least $aL$ in sup norm. For $\delta=(aL)^2/100$, a fresh Brownian motion has a fixed positive probability of staying within sup-norm distance $aL/2$ of its start for time $\delta$. Successive fresh pairs give, conditionally on the past, the same lower bound. The conditional Borel--Cantelli lemma, or the independent exit-time representation, implies that infinitely many replacements require infinite elapsed time. A countable union handles all labels. Localization to finitely many labels and replacements, followed by this nonaccumulation observation, justifies the joint strong Markov pasting without changing the original model.
+
+Only after this equality in law is established will we condition on the entire collection of ignition pairs. We will not subsequently apply Brownian strong Markov at activation times in that enlarged filtration.
+
+\section{Exact independent source pools}\label{sec:pasting}
+
+Let $\mathcal W$ be the space of continuous paths $w:\R\to\R^d$ that are sublinear as $|t|\to\infty$. For $x\in\R^d$, let $P_x^{\mathrm{two}}$ be two-sided Brownian law anchored at $x$ at time zero, with independent forward and backward halves. On path space put
+\[
+ m(\dd w)=\int_{\R^d}P_x^{\mathrm{two}}(\dd w)\dd x.
+\]
+Mark each trajectory with an independent two-sided homogeneous recovery Poisson process of rate $\alpha$; call the resulting measure $m_\alpha$ on the marked space $E$. Both $m$ and $m_\alpha$ are invariant under space and time translations. In the convention
+\[
+ (\Theta_s w)(u)=w(u+s),
+\]
+the time coordinates of recovery marks are shifted by subtracting $s$.
+
+The point process $N\sim\PPP(m_\alpha)$ is precisely the original susceptible population with its complete planned motions and clocks, extended to negative times for convenience. It is independent of all ignition pairs. Original planned trajectories are used until their first ignition splice; an unregistered particle has not been infected and thus still follows its original trajectory.
+
+\begin{lemma}[Local finiteness of first registrations]\label{lem:finite}
+For $K\subset\R^d$ contained in a ball of radius $R$ and $T<\infty$,
+\begin{equation}\label{eq:sausage}
+ m\{w:w([0,T])\cap K\ne\varnothing\}
+ \le C_d(R^d+T^{d/2}).
+\end{equation}
+Thus finitely many active blocks in a bounded time interval receive only finitely many distinct original trajectories.
+\end{lemma}
+\begin{proof}
+Translation invariance and Fubini give
+\[
+ \int_{\R^d}\Pp_x\{W[0,T]\cap K\ne\varnothing\}\dd x
+ =\Ee|K-W[0,T]|.
+\]
+The random set on the right is contained in a ball of radius
+$R+\sup_{s\le T}|W_s|$. The Brownian maximal $d$-th moment bound gives
+\eqref{eq:sausage}. Random bounded regions are handled by exhaustion with deterministic integer-radius balls. Marks do not alter this intensity. Each particle is registered once, so repeated Brownian crossings of a halo boundary add no registration events.
+\end{proof}
+
+\begin{proposition}[Independent halo source pools]\label{prop:pools}
+On a coupling of the exact epidemic and the above colouring, there exist independent point processes
+\[
+ \mathcal P_z\sim\PPP(m_\alpha),\qquad z\in\Z^d,
+\]
+jointly independent of all ignition pairs. The process can be reconstructed by querying $\mathcal P_z$ only after block $z$ activates. A source trajectory $b$ in this coordinate represents the physical planned trajectory
+\[
+ t\longmapsto b(t-\tau_z).
+\]
+It is accepted precisely when its first processed contact with the activated halo history has owner $z$. The construction, and the unconditional independence of the complete source array, remain valid when it is stopped at any finite-time accumulation of causal stages. On the event that only finitely many particles are ever infected, it reconstructs the entire epidemic for all times.
+\end{proposition}
+
+\begin{proof}
+We give the completed-array argument, including its stopping and boundary issues.
+
+\paragraph{Step 1: explored domains and the conditional Poisson law.}
+First construct the epidemic from $N$ and the ignition pairs as in Section~\ref{sec:colouring}. Let $\Ocal$ contain all complete ignition pairs. Start just before the first query of the root halo, with $A_0=\varnothing$ and $\Gcal_0=\Ocal$. At a causal stage $i$, let $A_i\subset E$ be the set of all marked paths whose first contact with the halo history has been processed by that stage, whether or not the path is an atom of $N$. The history $\Gcal_i$ records $\Ocal$, all full original marked trajectories registered through this stage, and the causal halo history. In particular every $\Gcal_i$ is generated from $(N,\Ocal)$ and does not use the independent filler introduced below. Paths in $A_i$ have permanent owner labels, giving a partition $A_i=\bigsqcup_z A_{z,i}$.
+
+The conditional unexposed process is
+\begin{equation}\label{eq:posterior}
+ \mathcal L(N|_{A_i^c}\mid\Gcal_i)=\PPP(m_\alpha|_{A_i^c}).
+\end{equation}
+Here the restriction includes the negative information that no unexposed path has hit a previously queried halo. It is not an unconditioned homogeneous particle field.
+
+For completeness, \eqref{eq:posterior} is obtained successively as follows. Given the present history, evolve the registered particles and forced clocks with no further discoveries. This is a deterministic future halo history under $\Gcal_i$. The first-contact time into that history is a measurable function on unexposed path space. Pushing its Poisson restriction forward to contact-time and path coordinates gives a Poisson point process with independent increments in contact time. Its first-arrival kernel, including the event of no preceding arrival, leaves the complement Poisson. At a predetermined halo expansion one queries a measurable domain and uses ordinary Poisson independent increments. Combine the next arrival and the next expansion by taking their minimum. If an arrival produces more activations at the same physical time, those activations are later causal stages. Thus the same argument applies again, without pretending that physical times have increased.
+
+Precisely, the negative no-arrival information is also truncated at the current causal stage. Keep the present active-halo union fixed until the next predictable activation group, at time $s$. If a new atom first hits that union at time $u\le s$, query all previously unexposed paths whose first hit of this \emph{present} union occurs by $u$, including the whole empty preceding interval; assign their owners using only the already active halos. Any activation caused by the new atom is a later stage. If the predictable activation occurs first, query the old-halo no-arrival domain only through $s$, and then query the still unexposed paths lying at time $s$ in the halos of this one activation group. Later activation groups are not queried yet, even if their hypothetical physical time is also $s$. Arrival ties are processed before activation ties. When the next activation is pending at the current physical time, the elapsed old-halo interval is empty. Thus one never queries all paths hitting the entire frozen future history by a physical-time cutoff that would include later causal stages. This specifies the explored domain, including all negative information, on which the actual and frozen owner maps agree.
+
+Finite path-space measure follows from Lemma~\ref{lem:finite}; an increasing exhaustion establishes the statement on the sigma-finite space. Induction proves \eqref{eq:posterior}. Equivalently its conditional Laplace functional is
+\[
+ \Ee\!\left[e^{-N(f\ind_{A_i^c})}\mid\Gcal_i\right]
+ =\exp\!\left[-\int_{A_i^c}(1-e^{-f})\dd m_\alpha\right]
+\]
+for every nonnegative measurable test function of finite-measure support.
+
+\paragraph{Step 2: the owner map and a completed array.}
+On the domain eventually explored, define
+\[
+ \Psi(w)=(z,\Theta_{\tau_z}w)
+ \quad\hbox{when the first owner of }w\hbox{ is }z.
+\]
+The target space is $E^*=\Z^d\times E$, with measure
+$m^*=\#\otimes m_\alpha$. For any fixed owner partition and activation times, this is a measure-preserving injection onto its image: in a fixed $z$ coordinate it is one fixed stationary time shift, and different owner coordinates are disjoint. Its inverse on that coordinate is the shift by $-\tau_z$.
+
+Let $N_0^*\sim\PPP(m^*)$ be independent of $N$ and $\Ocal$. Put
+\begin{equation}\label{eq:completed}
+ D_i=\Psi(A_i),\qquad
+ N_i^*=\Psi(N|_{A_i})+N_0^*|_{D_i^c}.
+\end{equation}
+Already assigned owner pieces and their activation shifts never change, so the domains $D_i$ increase. We prove that every completed array $N_i^*$ is a Poisson process of intensity $m^*$, independently of $\Ocal$.
+
+\paragraph{Step 3: a deterministic hypothetical owner map.}
+We first justify all the hypothetical continuations on a common probability-one event. For this purpose only, use a separate oracle exploration that knows the entire original marked process $N$, but reveals a block's complete ignition pair only after that block has been selected as primary; the root pair is revealed initially. All priorities ignore unused pairs. Each finite actual history is measurable from $N$ and the pairs consumed so far, because every particle follows an original path or an already consumed continuation. The adaptive revelation rule therefore leaves the unconsumed pairs with their independent product law conditional on this oracle history.
+
+At a fixed finite causal stage $i$, suppress all further discoveries and continue only the finitely many known labels, including the added root particle. Every new primary index in this frozen continuation is determined before its pair is revealed, and that pair is unconsumed because a primary block is uncoloured. Each newly revealed Brownian path has the same positive conditional probability of staying within sup-norm distance $aL/2$ of its start for time $\delta=(aL)^2/100$. Such a path prevents another graft of that label during this interval. Conditional Borel--Cantelli, applied to the successive revelations assigned to each label, excludes infinitely many grafts of any of these finitely many labels in a bounded physical interval. The initial original or already consumed path segments are continuous. Finitely many grafts and labels consequently give only finitely many genuine activations in a bounded interval, and delayed forcing adds only finitely many activations there. Thus the frozen continuation exists for all finite times almost surely. Taking a countable intersection over stages $i$ proves this simultaneously for all continuations needed below. This argument precedes conditioning on all ignition pairs; it makes no fresh-randomness assertion conditional on $\Gcal_i$.
+
+We may now condition on $\Gcal_i$ and freeze discovery after stage $i$. Evolve all known particles, states, ignition pairs, and forced clocks as if no additional original particles existed. The hypothetical future halo history and activation times are now $\Gcal_i$-measurable. Forced colouring expands at least linearly by \eqref{eq:lipschitz}; every sublinear path eventually hits it. Thus the hypothetical first-owner construction gives a $\Gcal_i$-measurable measure-preserving injection
+\[
+ F_i:E\longrightarrow E^*.
+\]
+It agrees with $\Psi$ on $A_i$. The next actual stage is either the next hypothetical activation or the first new original trajectory hitting the hypothetical halo history. Actual and hypothetical histories agree through the registration part of that stage. If the registered particle immediately causes an activation, it is processed at the next causal stage, and its existing owner is retained. Consequently
+\begin{equation}\label{eq:F-agreement}
+ F_i|_{A_{i+1}}=\Psi|_{A_{i+1}},\qquad
+ F_i(A_i)=D_i,\qquad F_i(A_{i+1})=D_{i+1}.
+\end{equation}
+The microstep convention is precisely what makes this agreement valid for instantaneous contact cascades.
+
+\paragraph{Step 4: one-step invariance.}
+Conditional on $\Gcal_{i+1}$, \eqref{eq:posterior} and independence of the filler imply
+\begin{equation}\label{eq:replacement}
+ N_0^*|_{D_{i+1}^c}
+ \eqdist F_i(N|_{A_{i+1}^c})+N_0^*|_{F_i(E)^c}.
+\end{equation}
+Indeed the two terms on the right are independent Poisson restrictions on disjoint domains whose union is $D_{i+1}^c$, and their intensities are the restrictions of $m^*$. Add the $\Gcal_{i+1}$-measurable newly discovered image
+$F_i(N|_{A_{i+1}\setminus A_i})$ and condition back on $\Gcal_i$. By \eqref{eq:posterior}, the right-hand side becomes a Poisson restriction on $D_i^c$. Thus
+\begin{equation}\label{eq:array-invariance}
+ \Psi(N|_{A_{i+1}\setminus A_i})+N_0^*|_{D_{i+1}^c}
+ \eqdist N_0^*|_{D_i^c}\qquad\hbox{conditionally on }\Gcal_i.
+\end{equation}
+Adding the old image part shows $N_{i+1}^*\eqdist N_i^*$. Starting with the empty explored domain proves the assertion for every $i$. The proof is conditional on $\Ocal$, with a fixed, nonrandom intensity, so the arrays are also independent of all ignition pairs.
+
+\paragraph{Step 5: the infinite limit is unconditionally Poisson.}
+For any target set $F\subset E^*$ of finite $m^*$-measure, the image count in \eqref{eq:completed} increases and is bounded in expectation by $m^*(F)$; hence it has a finite almost-sure limit. The filler count decreases and is initially finite. The restrictions therefore converge on a countable finite-measure generating exhaustion of $E^*$. The fixed Poisson finite-dimensional count laws, or Laplace functionals, show that the limit $N^*$ is $\PPP(m^*)$, still independent of $\Ocal$. Define $\mathcal P_z$ to be its $z$ coordinate.
+
+If infinitely many chronological causal stages accumulate at a finite physical time, stop after taking the increasing union of their explored domains and leave the rest filled by $N_0^*$. This includes strictly increasing event times with a finite limit as well as an infinite contact closure at one physical time. No source coordinate is queried after the stop. The preceding Poisson conclusion is unchanged; no conditioning on the absence of an accumulation, or on extinction, has entered the distributional argument.
+
+To justify the event indexing, stop first at finitely many activations and a bounded physical time. Lemma~\ref{lem:finite} gives finitely many registrations. Each known label is infected and removed at most once, and the ignition-splicing argument excludes infinitely many splices of one label in finite time. Thus an accumulation entails infinitely many infected labels or infinitely many genuine activations. In the latter case, finitely many infected labels would have bounded infectious trajectory segments on the time interval, so they could genuinely activate only finitely many cells; slow forcing adds only finitely many cells by the fixed time. This is a contradiction. Accordingly an accumulation is already in $\mathsf{Surv}$.
+
+\paragraph{Step 6: reconstruction and unused coordinates.}
+The limiting array reconstructs the same explored process by first-owner acceptance. Compare that construction with the original one at their first differing causal microstep. Their prior halo histories, priorities, and activation shifts agree. A proposed accepted array point at this step has an inverse shifted path with that very first-owner domain in the common history. Its coordinate therefore belongs to the original explored image, not to the independent filler; it must be the image of an actual point of $N$. Conversely every actual registration has its prescribed image. An activation caused only by already registered paths and forced clocks is identical in the two constructions. A first difference is impossible.
+
+Coordinate $\mathcal P_z$ is first queried when $z$ activates, never before. This proves the claimed source algorithm. On the event of finitely many total infections, there is no finite-time stage accumulation. Forced colouring continues forever and eventually reveals every original sublinear Brownian trajectory, so the reconstruction is complete. The source path describes the particle's physical trajectory until a subsequent ignition splice; that splice itself records a new genuine activation. This proves the proposition.
+\end{proof}
+
+\begin{remark}\label{rem:filtrations}
+The full sigma-field generated by arbitrary previously inspected good-block events is not the physical exploration history. A neighbouring good event may already inspect $W_z$. The proof will use unconditional finite dependence of the good-event field; it will not claim a homogeneous conditional population, or a high success probability after arbitrary conditioning on good and bad events.
+\end{remark}
+
+\section{A reserve that survives every admissible past}\label{sec:reserve}
+
+Let $c_z=Lz$. In coordinate $\mathcal P_z$, call a trajectory principal if
+\begin{equation}\label{eq:cone}
+ \norminf{w(-u)-c_z}
+ \le L/2-2+L\left\lfloor\frac{u}{8d\xi}\right\rfloor
+ \quad\hbox{for every }u\ge0.
+\end{equation}
+Let $\mathcal H_z$ be the principal trajectories whose local time-zero positions belong to $K_z$.
+
+\begin{lemma}[Universal fresh reserve]\label{lem:reserve}
+Every principal trajectory supplied by an activated source coordinate is first registered by that block at its activation time. It was not infected before that physical time and was never removed. It can be infected at the activation time itself by an instantaneous closure. For $x\in K_z$, the thinning probability $q_z(x)$ of \eqref{eq:cone} satisfies
+\begin{equation}\label{eq:cone-prob}
+ q_z(x)\ge1-\frac{4d}{e^{1/(1024d a)}-1}.
+\end{equation}
+If $a$ is small enough, $q_z(x)\ge3/4$. The locations of $\mathcal H_z$ are a Poisson process of intensity $q_z(x)\dd x$ on $K_z$, with independent standard Brownian positive-time trajectories and independent recovery marks. These reserves are functions of mutually independent source coordinates.
+\end{lemma}
+\begin{proof}
+Fix a principal path $w$. Suppose that a block $v$ was active at physical time $\tau_z-u$, with $0<u\le\tau_z$. Slow forcing in \eqref{eq:lipschitz} gives
+\[
+  u\le\tau_z-\tau_v\le\xi\sum_{j=1}^d |v_j-z_j|.
+\]
+Some coordinate $j$ therefore satisfies $|v_j-z_j|\ge u/(d\xi)$. Put $k=\lfloor u/(8d\xi)\rfloor$. Since $u/(d\xi)>k$ and the coordinate difference is an integer in absolute value, $|v_j-z_j|\ge k+1$. Every point of $Q_v$ is at distance at least $L(k+1/2)$ from $(c_z)_j$ in that coordinate. By \eqref{eq:cone}, $w_j(-u)$ is at distance at most $L(k+1/2)-2$ from $(c_z)_j$. Hence
+\[
+  \dist_2(w(-u),Q_v)\ge 2>1.
+\]
+This excludes contact with every previously active halo. At $u=0$ the path is in $Q_z$ and has the same two-unit clearance from every other block, including blocks activated earlier at this physical time. Its first registration is thus in the query of $z$ at $\tau_z$. By Proposition~\ref{prop:pools} it corresponds to an actual particle. Since every infection target is registered by the time of its infection, this particle was susceptible before $\tau_z$.
+
+If the backward Brownian motion from $x\in K_z$ violates \eqref{eq:cone} at a time in $[8dk\xi,8d(k+1)\xi)$, its displacement before $8d(k+1)\xi$ has sup norm at least $L(k+1/8)$, since $L\ge16$. The reflection principle and a union bound give
+\begin{align*}
+ 1-q_z(x)
+ &\le4d\sum_{k\ge0}
+ \exp\left[-\frac{(k+1/8)^2}{16d(k+1)a}\right]\\
+ &\le4d\sum_{k\ge0}e^{-(k+1)/(1024d a)}
+ =\frac{4d}{e^{1/(1024d a)}-1}.
+\end{align*}
+Finally \eqref{eq:cone} uses only the negative-time half of a source trajectory. Conditional on its time-zero location, that half is independent of its positive-time Brownian motion and all marks. Poisson thinning proves all remaining assertions.
+\end{proof}
+
+On the event of finitely many infections, every block eventually activates. In that case every path of $\mathcal H_z$ lies in the actual explored image of Proposition~\ref{prop:pools}: its inverse physical path has first owner $z$ by the proof just given. Thus no principal particle used later in the extinction contradiction is an artificial filler point.
+
+\section{Uniform Brownian propagation in a block}\label{sec:local}
+
+Set
+\[
+ h=\frac{L^2}{\sqrt{\log L}}.
+\]
+Fix a block $z$. A possible primary ignition source for any group containing $z$ has index in
+\[
+ V_z=\{v:\norminf{v-z}\le1\}.
+\]
+The good event will be defined using only $\mathcal P_z$ and the $3^d$ ignition pairs indexed by $V_z$.
+
+\begin{proposition}[Uniform good-block event]\label{prop:good}
+Assume $q_z(x)\ge3/4$ on $K_z$. There is an event $A_z$, measurable with respect to $\mathcal P_z$ and $(W_v,J_v)_{v\in V_z}$, such that
+\begin{equation}\label{eq:good-prob}
+ \Pp(A_z^c)
+ \le C_d e^{-c_d\sqrt{\log L}}+C_dL^d e^{-L^{3/2}}
+       +C_d\alpha L^dh.
+\end{equation}
+On the event of finitely many total infections, if $z$ is ignited and $A_z$ holds, every nearest-neighbour block $y$ satisfies
+\begin{equation}\label{eq:fast}
+ \tau_y\le\tau_z+2h.
+\end{equation}
+The same implication holds whenever the exploration continues through the indicated window; if it stops at a finite-time accumulation, survival has already occurred. Additional infections elsewhere do not invalidate the implication.
+\end{proposition}
+
+\begin{proof}
+We first prove a uniform geometric statement in one independent reserve, without referring to the random activation time.
+
+\paragraph{Ignition confinement.}
+Require
+\begin{equation}\label{eq:Wconf}
+ \max_{v\in V_z}\sup_{0\le t\le2h}\norminf{W_v(t)}\le aL/4.
+\end{equation}
+Its failure probability is at most
+$C_d\exp(-c_dL^2/h)=C_d\exp(-c_d\sqrt{\log L})$ by reflection. Conditional on all ignition paths satisfying this event, fix $v\in V_z$, an admissible shift $x$ with $z\in\Ucal(x)$, and a neighbour $y$ of $z$ not belonging to $\Ucal(x)$. Abbreviate $U=U_x$ and $g(t)=x+W_v(t)$. Then $g$ remains at least $3aL/4$ in sup-norm distance from $U^c$.
+
+\paragraph{Many paths meet a fixed moving ball.}
+Let
+\[
+ D=\{u\in U:\dist_\infty(u,U^c)>aL/4\},
+\]
+an open rectangular box. Thin $\mathcal H_z$ to paths which stay in $D$ throughout $[0,h]$. These are still Poisson independent paths. For a starting point $b\in K_z$ the probability of this confinement is at least $1/2$ for large $L$.
+
+Let $k_D(t,b,u)$ be the killed Brownian transition density in $D$. Uniformly for $b\in K_z$, $t\in[h/2,h]$, and $|u-g(t)|\le1/4$,
+\begin{equation}\label{eq:killed-lower}
+ k_D(t,b,u)\ge c_dL^{-d}e^{-C_dL^2/h},
+ \qquad \Pp_u(\tau_D>h-t)\ge\tfrac12.
+\end{equation}
+Both endpoints are at distance at least $cL$ from $D^c$, and their separation is at most $CL$. The straight segment between them has the same lower boundary clearance because $D$ is a rectangular box. A Brownian bridge of duration $t$ deviates from that segment by at most $cL/2$ with probability at least $1-Ce^{-cL^2/t}\ge1/2$. Multiplying by the ordinary Gaussian density proves the first bound. Reflection proves the second.
+
+Let $R$ be the total time spent by the retained paths in the moving Euclidean ball of radius $1/4$ around $g(t)$ during $[h/2,h]$. Campbell's formula and \eqref{eq:killed-lower} imply
+\begin{equation}\label{eq:occupation-lower}
+ \Ee R\ge c h e^{-C\sqrt{\log L}}.
+\end{equation}
+Indeed the starting region has volume of order $L^d$, the time interval has length of order $h$, and the transition lower bound has order $L^{-d}e^{-C_dL^2/h}$; the moving ball has fixed positive $d$-dimensional volume.
+
+Let $N_{\rm hit}$ count the retained paths that hit the moving closed ball at least once during $[h/2,h]$. For a retained path, stop at its first such contact, on the event that this time is at most $h$. Its law conditioned only to stay in $D$ until $h$ is a time-inhomogeneous Markov law. At this contact position the probability of the remaining confinement is at least $1/2$. Therefore, after an additional time $s$, its conditional probability to lie in any ball of radius $1/4$ is at most
+\[
+ C_d\min(1,s^{-d/2}).
+\]
+This follows by dividing the killed transition density, bounded above by the free Gaussian density, by the remaining-survival probability. The strong Markov property for this conditioned process gives, where $\Lambda_2(h)=\log(eh)$ and $\Lambda_d(h)=1$ for $d\ge3$, since $\int_0^h\min(1,s^{-d/2})\,ds$ has exactly these bounds,
+\[
+ \Ee R\le C_d\Lambda_d(h)\,\Ee N_{\rm hit},
+ \qquad
+ \Ee N_{\rm hit}\ge\frac{c_d h e^{-C_d\sqrt{\log L}}}{\Lambda_d(h)}.
+\]
+The target path is deterministic under the conditioning; the bounds do not require any modulus of continuity beyond its continuity and confinement.
+
+\paragraph{An exit through the chosen target side.}
+At time $h$ each of these paths is somewhere in $D$. Its subsequent motion is an independent, unconditioned Brownian motion. Uniformly over a starting point in $D$, it has probability at least $e^{-CL^2/h}$ of first leaving $U$ through the central portion of the shared face adjacent to $Q_y$, before time $2h$.
+
+Here is a concrete event proving the uniform bound. Choose a point $b_1$ a distance $aL/2$ inside $U$, opposite the midpoint of the $(d-1)$-dimensional face shared with $Q_y$, and choose $b_2$ a distance $aL/2$ outside $U$ in $Q_y$, along its normal. During the first half of the time $h$, require the path to approach $b_1$ within a ball of radius $c_1aL$ and stay in that width about the segment from its starting point to $b_1$. During the second half impose the corresponding requirement along the segment to $b_2$. Choose the fixed $c_1>0$ small enough. The first segment stays well inside $U$, and the second crosses only the central part of the designated $(d-1)$-face. Gaussian endpoint lower bounds and Brownian-bridge confinement give a total probability at least $e^{-CL^2/h}$. This event also ensures that the first block outside $U$ approached within distance one is the target block $y$, once $L$ is sufficiently large.
+
+Poisson thinning on full trajectories now shows that the number of paths which make both the contact and this exit is Poisson, of mean at least
+\begin{equation}\label{eq:success-mean}
+ m_L=\frac{c_d h e^{-C_d\sqrt{\log L}}}{\Lambda_d(h)}
+ =\frac{c_dL^2 e^{-C_d\sqrt{\log L}}}{\Lambda_d(h)\sqrt{\log L}}
+ \ge L^{3/2}
+\end{equation}
+for all sufficiently large $L$. Its probability of being zero is at most $e^{-L^{3/2}}$.
+
+\paragraph{All continuous ignition shifts at once.}
+Fix $z$ and recall $V_z=\{v:\norminf{v-z}\le1\}$ from this section. For any $x$ with $z\in\Ucal(x)$, the index set $\Ucal(x)$ is a subset of $V_z$. Indeed, if $v\in\Ucal(x)$ as well, the two cells $Q_v$ and $Q_z$ are at sup-norm distance at most $2aL$ by their distances to $x$. A coordinate index difference of at least two would separate the cells by at least $L$ in that coordinate, contradicting $2aL<L$. Each $U_x$ is determined by its subset $\Ucal(x)$ of the $3^d$ indices in $V_z$. We may thus use the upper bound $2^{3^d}$ for the number of distinct $U_x$ in this family.
+
+For each box $U$ with $X_U\ne\varnothing$, fix a deterministic Euclidean $1/8$-net with centres in
+$X_U=\{x:z\in\Ucal(x),\ U_x=U\}$. The set $X_U$ lies in $Lz+[-(1/2+a)L,(1/2+a)L]^d$. Disjoint radius-$1/16$ balls around the points of a maximal $1/8$-separated subset give a bound $C_dL^d$ on its size. Use the preceding contact-and-exit estimate at each net point for each possible primary index $v$ and each target neighbour $y$ outside $U$. There are at most $3^d$ choices of $v$ and $2d$ choices of $y$. Conditional on the confined ignition paths, the union bound for failure is at most
+\[
+  2^{3^d}\,3^d(2d)\, C_d L^d e^{-L^{3/2}}.
+\]
+For fixed $d$ the displayed multiplicity is absorbed into the constant of \eqref{eq:good-prob}. For an arbitrary $x\in X_U$, choose a net point $x'$ at distance at most $1/8$. A particle that approaches $x'+W_v(t)$ within $1/4$ approaches $x+W_v(t)$ within $3/8<1$. Its confinement and target exit depend on $U$ and $y$, not on the shift. Thus the witnesses work simultaneously for every continuous ignition location.
+
+\paragraph{Recovery marks and the actual epidemic.}
+Finally require no recovery marks during $[0,2h]$ on any path of $\mathcal H_z$, and on each of the $3^d$ ignition paths. Since
+$\Ee|\mathcal H_z|\le L^d$, the probability that this condition fails is at most $C_d\alpha L^dh$. Together with \eqref{eq:Wconf} and the geometric witnesses, these requirements define $A_z$ and prove \eqref{eq:good-prob}.
+
+Suppose now $z$ is ignited at physical time $\tau_z$, at position $x$, by a primary block $v\in V_z$. All of $U_x$ is coloured by that time. The ignition particle follows $x+W_v(t-\tau_z)$ until its next splice. By \eqref{eq:Wconf} it stays well inside $U_x$ for time $2h$, so no such splice occurs in this interval; it also has no recovery mark.
+
+The chosen principal witness is not infected before $\tau_z$ by Lemma~\ref{lem:reserve}. It is also distinct from the primary ignition particle: every non-root ignition particle was registered before this group's new-halo query, whereas a principal particle is first registered in that query; the added root particle is not part of any Poisson reserve. Thus the witness is not itself grafted at its own registration. It may be infected at $\tau_z$ or earlier than its planned meeting in the subsequent window. This does not hurt: it has no recovery mark in the window. If not already infected, its planned contact infects it. It cannot be spliced before reaching a previously uncoloured cell outside $U_x$, and its first outside target is $y$. Thus either $y$ was already coloured, or the witness genuinely activates it by $\tau_z+2h$. A splice at that first outside activation has already accomplished the conclusion. This proves \eqref{eq:fast}, using no monotonicity or deletion of additional infections.
+\end{proof}
+
+\begin{corollary}\label{cor:baddep}
+The field $\BAD=\{z:A_z^c\}$ is finite-range dependent in sup-norm block distance (with range two). In particular, if the right-hand side of \eqref{eq:good-prob} is at most $\varepsilon_*$, it has the stochastic domination and seed event \eqref{eq:E-half} fixed in Section~\ref{sec:sspinput}.
+\end{corollary}
+\begin{proof}
+$A_z$ uses $\mathcal P_z$ and only ignition pairs with indices at sup-norm distance at most one. These input collections are disjoint for sets of blocks separated by distance greater than two. Proposition~\ref{prop:pools} gives their unconditional independence, including on configurations at which the exploration stops at a finite-time accumulation. Apply LSS to this field, without conditioning on extinction or on any exploration history.
+\end{proof}
+
+\section{The deterministic colouring-to-SSP identification}\label{sec:identification}
+
+This section accounts for diagonal contacts and simultaneous activation groups. Let $0<r<\xi$. Consider finite activation times $(\tau_z)$ on $\Z^d$ such that only finitely many are at most any fixed time. Suppose the neighbour bound in \eqref{eq:lipschitz} holds, a set $\IGN$ contains the origin, and
+\begin{align}
+ z\in\IGN\setminus\BAD&\ \Longrightarrow\ 
+       \tau_y\le\tau_z+r\quad(y\sim z),\label{eq:detfast}\\
+ z\notin\IGN&\ \Longrightarrow\ 
+       \tau_z=\min_{y\sim z}(\tau_y+\xi).\label{eq:detslow}
+\end{align}
+Assume also that simultaneous genuine activations have a causal nearest-neighbour arrival certificate: an acyclic directed graph $\mathcal A$ of arrows $z\to y$ with $\tau_z=\tau_y$, such that each ignited vertex is reachable through these arrows from the root at time zero, or from a vertex receiving an arrival from a strictly earlier-time neighbour. Forced-only vertices at the same physical time may serve as roots after receiving their strictly earlier-time arrivals.
+
+\begin{lemma}\label{lem:detssp}
+For $e=(z,y)$ and $\Delta=\tau_y-\tau_z$, set
+\begin{align*}
+ R(e)&=\begin{cases}
+ \min(\Delta,r),&\Delta>0,\\
+ 0,&\Delta=0\text{ and }e\in\mathcal A,\\
+ r,&\text{otherwise},
+ \end{cases}\\[-2pt]
+ B(e)&=\begin{cases}
+ \min(\Delta,\xi),&\Delta>0,\\
+ 0,&\Delta=0\text{ and }e\in\mathcal A,\\
+ \xi,&\text{otherwise}.
+ \end{cases}
+\end{align*}
+Use these clocks and seed set $\BAD$ in SSP, with blue winning ties and the full blue clock $\xi$ generating blue. Then its occupation times are exactly $\tau_z$, and
+\begin{equation}\label{eq:redign}
+ \BR(\infty)\subseteq\IGN\setminus\BAD.
+\end{equation}
+After division of all times and clocks by $r$, this is an SSP with parameter $\kappa=\xi/r$.
+\end{lemma}
+\begin{proof}
+The only zero clocks are the arrows of the acyclic graph $\mathcal A$. Process vertices at their proposed times, and within a common time in a topological order for $\mathcal A$. Each bounded-time induction has finitely many vertices. Maintain the invariant that already processed vertices have their proposed occupation times, and every already processed red vertex belongs to $\IGN\setminus\BAD$.
+
+If an already processed source $z$ is red and $\tau_y>\tau_z$, \eqref{eq:detfast} gives $\Delta\le r$, so its red clock rings exactly at $\tau_y$. If it is blue, \eqref{eq:lipschitz} gives $\Delta\le\xi$, so its blue clock also rings exactly then. If $\tau_y\le\tau_z$, no clock from $z$ can ring before $\tau_y$; at equality it rings at that time exactly along $\mathcal A$. Thus no processed source causes premature occupation.
+
+For $y\notin\IGN$, choose $z\sim y$ attaining \eqref{eq:detslow}. Then $\tau_z=\tau_y-\xi<\tau_y$. This source cannot be red, since \eqref{eq:detfast} would imply $\tau_y\le\tau_z+r<\tau_y$. It is blue, its clock equals $\xi$, and its proposal colours $y$ blue exactly at $\tau_y$. This blue proposal wins any simultaneous conflict.
+
+For $y\in\IGN$, the arrival certificate starts at the root or with a strictly earlier-time neighbour. The positive-clock calculation just made gives the required first arrival regardless of that source's colour. Every remaining arrow of the certificate has clock zero for either colour. Therefore the certificate reaches $y$ at its proposed time. Seeds are blue; a nonseed may receive either colour. The only vertices that can become red are thus in $\IGN\setminus\BAD$, preserving the invariant.
+
+All proposals at a proposed occupation time are determined before assigning its colour: earlier-time sources were already processed and zero-time sources precede it topologically. This also verifies the blue-wins-ties convention, rather than only an inequality between occupation times. The resulting process obeys the SSP rules and has finite speed by assumption.
+\end{proof}
+
+\begin{lemma}[Causal certificates for the Brownian colouring]\label{lem:forest}
+On the event of finitely many total infections, the colouring in Section~\ref{sec:colouring} satisfies all hypotheses of Lemma~\ref{lem:detssp}, provided $2h\le r$ and $\BAD=\{z:A_z^c\}$.
+\end{lemma}
+\begin{proof}
+Each of the finitely many infected labels has a finite infectious lifetime almost surely. Its trajectory during that lifetime is compact, so it touches only finitely many cells. A genuine activation group adds at most $2^d$ cells. Thus $\IGN$ is finite on this event. Up to any fixed physical time, slow forcing from these finitely many cells occupies only finitely many further cells. This gives the needed finite-speed property. The neighbour bound is \eqref{eq:lipschitz}, and Proposition~\ref{prop:good} gives \eqref{eq:detfast}. A vertex not in $\IGN$ was first activated by a forced clock, giving \eqref{eq:detslow}.
+
+It remains to construct the zero-time certificates. Every genuine group $\Ucal(x)$ is a nearest-neighbour connected rectangle and meets the set coloured before its causal microstep. If the ignition particle moves into a new cell, its immediately preceding coloured cell belongs to this rectangle. If a particle at $x$ is newly infected across a cell boundary, its source belongs to a previously coloured cell at Euclidean distance at most one from $x$. That cell also belongs to $\Ucal(x)$ because $aL>1$. The initial group consists of the root.
+
+For each simultaneous group, choose a spanning forest of its new vertices rooted at its previously coloured vertices. Orient the forest away from its roots. Strictly earlier-time roots give the initial positive-time arrivals; roots coloured earlier in the same physical time inherit their existing certificates. Process forced-only vertices at that time before any group using them as roots. Then process groups in their causal order and their new vertices in forest order. The resulting equal-time arrows form a globally acyclic directed graph and give all required certificates. Existing arrows are never reversed.
+
+This forest construction is needed for a contact across a corner: the source and the new target can be diagonally adjacent, and the certificate must travel through a side cell. An ordering by distance from the target ignition point could orient that side-cell edge backwards; the causal forest does not.
+\end{proof}
+
+\section{Choice of parameters and passage to infinite scale}\label{sec:parameters}
+
+We now fix parameters in an order that has no circular dependence.
+\begin{enumerate}[label=\arabic*.]
+\item Set $\kappa=\kappa(d)$. Fix $\varepsilon_*$ using LSS and the seed geometry as in \eqref{eq:E-half}; this depends only on $d$, the finite dependence range, and the published SSP constants.
+\item Choose $a\in(0,1/20)$ so small that
+\[
+ \frac{4d}{e^{1/(1024d a)}-1}\le\frac14.
+\]
+\item Choose one finite $L$ sufficiently large that all Brownian estimates above hold, $aL>1$, and, with
+\[
+ \xi=aL^2,\qquad h=L^2/\sqrt{\log L},\qquad r=\xi/\kappa,
+\]
+we have
+\begin{equation}\label{eq:chooseL}
+ 2h\le r,
+ \qquad C_d e^{-c_d\sqrt{\log L}}+C_dL^d e^{-L^{3/2}}
+       \le\varepsilon_*/2.
+\end{equation}
+All these conditions are possible as $L\to\infty$. In particular the time condition is simply $\sqrt{\log L}\ge2\kappa/a$.
+\item With this $L$ now fixed, choose $\alpha_0(d)>0$ so small that
+\begin{equation}\label{eq:choosealpha}
+ C_d\alpha_0(d) L^dh\le\varepsilon_*/2.
+\end{equation}
+\end{enumerate}
+The constants in the last two inequalities are those of \eqref{eq:good-prob}, enlarged once if necessary. No monotonicity of a survival probability is involved in this choice.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $d\ge2$ and any $0<\alpha<\alpha_0(d)$. Construct the exact epidemic, its independent source array, and its bad-block field as above. Equations \eqref{eq:chooseL}--\eqref{eq:choosealpha} and Proposition~\ref{prop:good} give $\Pp(A_z^c)\le\varepsilon_*$ uniformly in $z$. Corollary~\ref{cor:baddep} and the preceding SSP input therefore give an event
+\[
+ \Ecal=\mathcal E_d(\BAD),\qquad \Pp_{d,\alpha}(\Ecal)\ge\tfrac12.
+\]
+This probability is unconditional. In particular the independent array and its seed field have not been conditioned on extinction, on nonexplosion, or on the history of the infection front.
+
+Suppose, for a contradiction, that a realization lies in $\Ecal$ and has only finitely many infected labels. By Lemma~\ref{lem:forest}, its colouring defines a finite-speed SSP with parameter $\kappa=\kappa(d)$, occupation times $\tau_z/r$, and every red vertex genuinely ignited. All principal paths used in the good-block implication are actual particles, by Proposition~\ref{prop:pools} and Lemma~\ref{lem:reserve}. Applying only the deterministic part of the preceding SSP input on this realization yields
+\[
+ \BB(\infty)\subset\mathfrak C_d(\BAD).
+\]
+Every lattice vertex is eventually occupied because $\tau_z\le\xi\normone z<\infty$. Therefore
+\[
+ \mathfrak C_d(\BAD)^c\subset\BR(\infty)\subset\IGN.
+\]
+The set $\mathfrak C_d(\BAD)$ has only finite connected components on $\Ecal$. Its complement is infinite: otherwise a cofinite subset of $\Z^d$ has an unbounded connected component because $d\ge2$. Consequently $\IGN$ is infinite. This contradicts the finiteness of genuine activations by the finitely many compact infectious trajectory segments established in Lemma~\ref{lem:forest}.
+
+We have proved $\Ecal\subset\mathsf{Surv}$, up to null events already excluded in the constructions. Thus
+\[
+ \Pp_{d,\alpha}(\mathsf{Surv})\ge\Pp_{d,\alpha}(\Ecal)\ge\tfrac12>0.
+\]
+For this fixed $d$, the same $L(d)$ and $\alpha_0(d)$ apply to every $0<\alpha<\alpha_0(d)$, proving the whole interval assertion.
+\end{proof}
+
+\subsection*{What makes the iteration exact}
+The reserves in Lemma~\ref{lem:reserve} avoid every earlier activated halo by a deterministic inequality valid at arbitrary activation times. Their positive-time motions are not obtained by resetting the physical susceptible population. Proposition~\ref{prop:pools} places these reserves in independent complete source coordinates while reconstructing the exact original trajectory process. The error in \eqref{eq:good-prob} is therefore the marginal of a fixed-range-dependent spatial seed field, not an approximation error accumulated over successive blocks. The published encapsulation theorem handles the entire infinite seed field at once. Finally, finite speed is invoked only in the pathwise contradiction under finitely many total infections, while the seed law is constructed and estimated without that conditioning.
+
+\subsection*{Revision record for R1}
+The comparison is with the draft dated 21 November 2026. The following two arguments are proposed replacements for the original proof passages.
+
+\textbf{P2-033 (original p.~9, Lemma~\ref{lem:reserve}).} The coordinate bounds in the original passage do not imply its stated $\ell^1$ bound $2k$: in dimension three, $(1,1,1)$ meets the coordinate bounds for $k=1$ and has $\ell^1$ norm three. The new proof starts with a previously active block and exhibits a coordinate separating its halo from the probe. It uses the cone in \eqref{eq:cone} with its original time scale $8d\xi$. The retention estimate \eqref{eq:cone-prob} then follows for that same cone.
+
+\textbf{P3-012 (original p.~12, Proposition~\ref{prop:good}).} The original passage bounds the number of boxes by $2^d$. For $d=2$, taking each coordinate of $x-Lz$ in $\{-L/2,0,L/2\}$ already gives nine distinct boxes containing $z$. The earlier bound of $2^d$ on the number of cells in one box is valid. The new covering argument counts subsets of the finite neighbourhood $V_z$. Its extra factor depends only on $d$, which is fixed before $L$ is chosen in Section~\ref{sec:parameters}.
+
+\begin{thebibliography}{9}
+
+\bibitem{DSSIR}
+D.~Dauvergne and A.~Sly,
+\emph{The SIR Model in a Moving Population: Propagation of Infection and Herd Immunity},
+Communications on Pure and Applied Mathematics \textbf{79} (2026), 2375--2429.
+First published 8 July 2026.
+\href{https://doi.org/10.1002/cpa.70054}{doi:10.1002/cpa.70054}.
+Preprint: \url{https://arxiv.org/abs/2209.06037}.
+
+\bibitem{DSSI}
+D.~Dauvergne and A.~Sly,
+\emph{Spread of infections in a heterogeneous moving population},
+Probability Theory and Related Fields \textbf{187} (2023), 73--131.
+\href{https://doi.org/10.1007/s00440-023-01216-6}{doi:10.1007/s00440-023-01216-6}.
+Preprint: arXiv:2105.11947v3 (2022), especially Proposition 5.1 and Section 6.
+\url{https://arxiv.org/abs/2105.11947}.
+
+\bibitem{GL}
+G.~R.~Grimmett and Z.~Li,
+\emph{Brownian snails with removal: epidemics in diffusing populations},
+Electronic Journal of Probability \textbf{27} (2022), article 78.
+\href{https://doi.org/10.1214/22-EJP804}{doi:10.1214/22-EJP804}.
+Accepted version: arXiv:2009.02495v3 (2022).
+\url{https://arxiv.org/abs/2009.02495}.
+
+\bibitem{Gracar}
+P.~Gracar,
+\emph{Motion helps the contact process: survival below the percolation threshold on Poisson Brownian motions},
+arXiv:2608.24830v1 (25 August 2026).
+\url{https://arxiv.org/abs/2608.24830}.
+
+\bibitem{HL}
+I.~Hartarsky and L.~Lichev,
+\emph{Brownian snails with removal die out in one dimension},
+Electronic Communications in Probability \textbf{28} (2023), article 45, 1--8.
+\href{https://doi.org/10.1214/23-ECP551}{doi:10.1214/23-ECP551}.
+\url{https://arxiv.org/abs/2305.10751}.
+
+\bibitem{LSS}
+T.~M.~Liggett, R.~H.~Schonmann, and A.~M.~Stacey,
+\emph{Domination by product measures},
+Annals of Probability \textbf{25} (1997), no.~1, 71--95.
+\href{https://doi.org/10.1214/aop/1024404279}{doi:10.1214/aop/1024404279}.
+
+\bibitem{GrimmettQ}
+G.~R.~Grimmett,
+\emph{Selected problems in probability theory},
+arXiv:2205.07318 (2022), Question~6.1(ii).
+\url{https://arxiv.org/abs/2205.07318}.
+
+\end{thebibliography}
+\end{document}
