@@ -16,3 +16,7 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build brownian_sir_
 ```
 
 The supplied PDF and TeX are unchanged from the R2 manuscript.
+
+## Lean 源码与验证记录
+
+[Lean 工程说明](lean/README.md)包含验证入口、工具链和验收范围。源码、依赖锁及原包验证记录保存在 `lean/`。此处收录所提供的已验证源码包；上传时核对了 SHA256 清单，未在本机重新编译。

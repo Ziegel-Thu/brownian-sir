@@ -1,0 +1,2 @@
+'SIR.ds_macro_numeric_bounds' depends on axioms: [propext, choice, Quot.sound]
+'SIR.ds_clock_from_red_factor' depends on axioms: [propext, choice, Quot.sound]

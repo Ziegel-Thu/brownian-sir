@@ -1,0 +1,4 @@
+/workspace/scratch/a62871d195db/sir_verified/src/DSUniformAnnularMetrics.lean:52:106: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'SIR.ds_metrics_for_chosen_scales' depends on axioms: [propext, choice, Quot.sound]

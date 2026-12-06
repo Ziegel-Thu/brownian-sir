@@ -1,0 +1,9 @@
+'SIR.liggett_schonmann_stacey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIR.LSS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIR.f_k_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIR.Eencap_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+LSS is a proved theorem at its original name/type; only standard logical axioms.
+Lean matched the two-leaf composition to the original LSS type.
+'SIR.dauvergne_sly_encapsulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIR.Eencap_blue_contained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SIR.Eencap_finite_components' depends on axioms: [propext, Classical.choice, Quot.sound]

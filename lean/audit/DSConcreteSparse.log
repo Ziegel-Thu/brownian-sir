@@ -1,0 +1,20 @@
+/workspace/scratch/a62871d195db/sir_verified/src/DSConcreteSparse.lean:14:20: warning: Variable name `x` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/a62871d195db/sir_verified/src/DSConcreteSparse.lean:15:20: warning: Variable name `x` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/a62871d195db/sir_verified/src/DSConcreteSparse.lean:81:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/workspace/scratch/a62871d195db/sir_verified/src/DSConcreteSparse.lean:81:48: warning: 'norm_num' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/a62871d195db/sir_verified/src/DSConcreteSparse.lean:81:48: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'SIR.ds_annular_blueprint_sparse' depends on axioms: [propext, choice, Quot.sound]

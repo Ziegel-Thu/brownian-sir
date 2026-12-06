@@ -1,0 +1,4 @@
+lean audit target: LSSAudit
+canonical public DS and LSS imported and compiled: success
+checks: unchanged DS type, no DS axiom, recursively standard axioms only
+source modules: 120
